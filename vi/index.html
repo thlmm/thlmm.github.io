@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoàng Thanh Lâm | DevOps Engineer</title>
+  <meta name="description" content="Hoàng Thanh Lâm - DevOps Engineer với hơn 2 năm kinh nghiệm trên AWS (Terraform, EKS tại Samsung SRV) và Kubernetes on-premises (GitLab CI, GitOps với Argo CD tại Gtinx ICT).">
+  <meta name="author" content="Hoàng Thanh Lâm">
+  <meta name="theme-color" content="#f6f5f1">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Hoàng Thanh Lâm | DevOps Engineer">
+  <meta property="og:description" content="Hơn 2 năm DevOps trên AWS và Kubernetes on-premises: Terraform, EKS, GitLab CI, GitOps với Argo CD.">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hoàng Thanh Lâm | DevOps Engineer">
+  <meta name="twitter:description" content="Hơn 2 năm DevOps trên AWS và Kubernetes on-premises: Terraform, EKS, GitLab CI, GitOps với Argo CD.">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Áp dụng theme đã lưu hoặc theo hệ thống trước khi trang hiển thị, tránh chớp sai màu -->
+  <script>
+    (function () {
+      var theme = null;
+      // A language switch passes the current theme as ?theme=..., because storage can be blocked
+      // (sandboxed previews, private mode) and the other page would fall back to the system theme.
+      var fromUrl = /[?&]theme=(light|dark)(?:&|$)/.exec(location.search);
+      if (fromUrl) {
+        theme = fromUrl[1];
+        try { localStorage.setItem("cv-theme-v2", theme); } catch (e) {}
+      } else {
+        try { theme = localStorage.getItem("cv-theme-v2"); } catch (e) {}
+      }
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hoàng Thanh Lâm",
+    "alternateName": "Hoang Thanh Lam",
+    "jobTitle": "DevOps Engineer",
+    "email": "mailto:htlxh1@gmail.com",
+    "worksFor": { "@type": "Organization", "name": "Gtinx ICT" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Đại học Bách khoa Hà Nội" },
+    "sameAs": ["https://www.linkedin.com/in/thlmm"],
+    "knowsAbout": ["Kubernetes", "Rancher", "Argo CD", "GitOps", "Kustomize", "GitLab CI", "Helm", "Docker", "Terraform", "AWS", "Amazon EKS", "Nginx", "ELK Stack", "Linux"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung</a>
+
+  <!-- Thanh trên cùng: chỉ hiện trên điện thoại và tablet -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#summary" aria-label="Về đầu trang">
+        <img class="brand-avatar" src="../assets/avatar.jpg" alt="" width="30" height="30">
+        <span class="brand-name"><span class="brand-family">Hoàng </span>Thanh Lâm</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <a href="../" hreflang="en" lang="en" data-lang-switch title="View the English CV">EN</a>
+          <span aria-current="true">VI</span>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Chuyển sang giao diện tối">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
+    <nav class="nav-links" id="mobile-nav" data-section-nav aria-label="Các mục">
+      <a href="#summary"><span>01</span>Tóm tắt</a>
+      <a href="#experience"><span>02</span>Kinh nghiệm</a>
+      <a href="#projects"><span>03</span>Dự án tiêu biểu</a>
+      <a href="#skills"><span>04</span>Kỹ năng</a>
+      <a href="#education"><span>05</span>Học vấn</a>
+      <a href="#contact"><span>06</span>Liên hệ</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <!-- Cột hồ sơ: cố định trên desktop, thành thẻ giới thiệu trên điện thoại -->
+    <aside class="sidebar" aria-label="Hồ sơ">
+      <div class="profile">
+        <button class="avatar-btn" type="button" data-photo-open aria-haspopup="dialog" aria-controls="photo-dialog" title="Xem ảnh">
+          <img class="avatar" src="../assets/avatar.jpg" alt="Ảnh chân dung Hoàng Thanh Lâm, mở ảnh lớn" width="96" height="96">
+        </button>
+        <div>
+          <h1 class="profile-name">Hoàng Thanh Lâm</h1>
+          <p class="profile-role">DevOps Engineer</p>
+        </div>
+      </div>
+
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Sẵn sàng cho cơ hội mới</p>
+
+      <p class="profile-pitch">AWS &amp; Kubernetes on-premises. GitOps, CI/CD và Terraform.</p>
+
+      <ul class="contact-list">
+        <li>
+          <a href="mailto:htlxh1@gmail.com">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            htlxh1@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/thlmm" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+            linkedin.com/in/thlmm
+          </a>
+        </li>
+      </ul>
+
+      <div class="profile-actions">
+        <button class="btn btn-primary" type="button" data-print>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Lưu PDF
+        </button>
+        <button class="btn btn-ghost" type="button" data-copy-email="htlxh1@gmail.com">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+          Chép email
+        </button>
+      </div>
+
+      <nav class="side-nav" data-section-nav aria-label="Các mục">
+        <a href="#summary"><span>01</span>Tóm tắt</a>
+        <a href="#experience"><span>02</span>Kinh nghiệm</a>
+        <a href="#projects"><span>03</span>Dự án tiêu biểu</a>
+        <a href="#skills"><span>04</span>Kỹ năng</a>
+        <a href="#education"><span>05</span>Học vấn</a>
+        <a href="#contact"><span>06</span>Liên hệ</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <a href="../" hreflang="en" lang="en" data-lang-switch title="View the English CV">EN</a>
+          <span aria-current="true">VI</span>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Chuyển sang giao diện tối">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="content">
+      <main id="main">
+        <!-- 01 Tóm tắt -->
+        <section class="section" id="summary" aria-label="Tóm tắt">
+          <p class="kicker">DevOps Engineer · AWS &amp; Kubernetes on-prem</p>
+          <p class="statement">Giúp mỗi lần phát hành đều <mark>an toàn, lặp lại được</mark> trên AWS và on-premises.</p>
+          <p class="lead">
+            Hơn 2 năm làm DevOps: hai năm xây dựng hạ tầng AWS bằng Terraform và EKS tại <strong>Samsung SRV</strong>, hiện vận hành triển khai GitOps trên Kubernetes on-premises tại <strong>Gtinx ICT</strong>.
+          </p>
+
+          <figure class="terminal" aria-label="Tóm tắt hồ sơ viết dưới dạng lệnh kubectl">
+            <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/cv</span></div>
+            <pre><code><span class="t-prompt">$</span> kubectl describe engineer hoang-thanh-lam
+<span class="t-key">Name:</span>        Hoàng Thanh Lâm
+<span class="t-key">Role:</span>        DevOps Engineer
+<span class="t-key">Status:</span>      <span class="t-ok">● Sẵn sàng</span>
+<span class="t-key">Experience:</span>  2+ năm · AWS → on-prem
+<span class="t-key">Current:</span>     Gtinx ICT
+<span class="t-key">Previous:</span>    Samsung SRV
+<span class="t-key">Focus:</span>       GitOps · CI/CD · K8s · Terraform
+<span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true"></span></code></pre>
+          </figure>
+
+          <dl class="facts">
+            <div>
+              <dt>Kinh nghiệm</dt>
+              <dd class="fact-value">2+ năm</dd>
+            </div>
+            <div>
+              <dt>Nền tảng</dt>
+              <dd class="fact-value">Hybrid</dd>
+              <dd class="fact-note">AWS EKS + K8s on-prem (Rancher)</dd>
+            </div>
+            <div>
+              <dt>Môi trường</dt>
+              <dd class="fact-value">7+</dd>
+              <dd class="fact-note">3 cụm K8s · ~15 service</dd>
+            </div>
+            <div>
+              <dt>Học vấn</dt>
+              <dd class="fact-value">HUST '24</dd>
+              <dd class="fact-note">CNTT, chương trình Global ICT</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 02 Kinh nghiệm -->
+        <section class="section" id="experience">
+          <div class="section-head">
+            <span class="section-index">02</span>
+            <h2>Kinh nghiệm</h2>
+          </div>
+
+          <ol class="roles">
+            <li class="role role-current">
+              <div class="role-head">
+                <h3>Gtinx ICT<span class="badge">Hiện tại</span></h3>
+                <p class="role-period">07/2026 — Nay</p>
+              </div>
+              <p class="role-title">DevOps Engineer</p>
+              <p class="role-summary">Vận hành nền tảng và quy trình phát hành cho hệ thống khoảng 15 microservice (Java/React) trên 3 cụm Kubernetes quản lý bằng Rancher, hơn 7 môi trường từ development tới production.</p>
+              <ul class="role-points">
+                <li><strong>GitOps:</strong> dựng lại 12–14 service mỗi môi trường từ cụm đang chạy thành Kustomize (base + overlay) cho Argo CD quản lý, đối chiếu 0 khác biệt với live trước lần sync đầu.</li>
+                <li><strong>CI/CD:</strong> thiết kế lại GitLab CI (auto-cancel, deploy tuần tự, tag image theo commit) để hết deploy chồng chéo; chuẩn hoá pipeline cho hơn 10 repo mà không sửa rule phát hành cũ.</li>
+                <li><strong>Quy trình nhánh:</strong> viết công cụ Python kiểm tra quy tắc giữa 4 nhánh phát hành, giảm cảnh báo sai từ 29 xuống 1–2 lỗi thật mỗi ngày; khôi phục sự cố merge nhầm 1.098 commit bằng mô phỏng, không force-push.</li>
+                <li><strong>Sự cố:</strong> khoanh vùng sự cố production nhiều tầng (DNS, load balancer, database, OOM) từ log và số liệu, chuyển đúng đội xử lý; phát hiện và chặn bot kéo hơn 400.000 request (~21 GB) mỗi ngày.</li>
+                <li><strong>Hạ tầng &amp; bảo mật:</strong> khôi phục GitLab và Nexus sau sự cố đầy đĩa (giải phóng ~200 GB); cô lập đối tác dùng chung cụm (admission policy, taint, quota); gom 117 lỗ hổng Critical trong 18 image thành 9 nguyên nhân gốc.</li>
+                <li><strong>Vận hành có AI hỗ trợ:</strong> làm việc hằng ngày cùng các agent Claude Code với hàng rào quyền chặt (production chỉ đọc, mọi thay đổi đi qua Git).</li>
+              </ul>
+              <ul class="chips" aria-label="Công nghệ">
+                <li><img src="../assets/icons/kubernetes.svg" alt="" width="16" height="16">Kubernetes</li>
+                <li><img src="../assets/icons/rancher.svg" alt="" width="16" height="16">Rancher</li>
+                <li><img src="../assets/icons/argocd.svg" alt="" width="16" height="16">Argo CD</li>
+                <li>Kustomize</li>
+                <li><img src="../assets/icons/gitlab.svg" alt="" width="16" height="16">GitLab CI</li>
+                <li>Nexus</li>
+                <li><img src="../assets/icons/elasticsearch.svg" alt="" width="16" height="16">ELK</li>
+                <li><img src="../assets/icons/nginx.svg" alt="" width="16" height="16">Nginx</li>
+              </ul>
+            </li>
+
+            <li class="role">
+              <div class="role-head">
+                <h3>Samsung SRV</h3>
+                <p class="role-period">06/2024 — 06/2026 · 2 năm</p>
+              </div>
+              <p class="role-title">DevOps Engineer</p>
+              <p class="role-summary">Nền tảng AWS cho ứng dụng Java: Kubernetes trên EKS, CI/CD, hạ tầng dưới dạng code, tác vụ serverless và observability.</p>
+              <ul class="role-points">
+                <li><strong>Vận hành EKS:</strong> chạy service Java và CronJob trên EKS với volume EBS; xử lý pod kẹt <code>ContainerCreating</code> do gắn volume lỗi và pod bị eviction; quản lý ingress qua AWS Load Balancer Controller (Helm upgrade/rollback), IAM OIDC cho ServiceAccount, ALB, Route 53 và ACM.</li>
+                <li><strong>Nâng cấp EKS:</strong> lập lộ trình từ 1.29 lên dần 1.34, mỗi lần một phiên bản: kiểm tra tương thích add-on và node group (kube-proxy, kubelet, EBS CSI), API bị gỡ quanh 1.32, backup bằng Velero và thử restore trước mỗi bước.</li>
+                <li><strong>CI/CD:</strong> GitHub Actions cho service Java: build và test ở mỗi pull request, chạy tay có chọn môi trường, truy cập AWS qua OIDC thay vì lưu key, đẩy image lên ECR rồi deploy lên EKS bằng Helm chart (values theo môi trường, <code>helm upgrade --install</code>, rollback bằng một lệnh <code>helm rollback</code>); dùng chung reusable workflow và self-hosted runner.</li>
+                <li><strong>Terraform:</strong> module tái sử dụng cho VPC, subnet, security group, EC2, IAM, S3 và EKS; remote state trên S3 có DynamoDB locking, biến theo môi trường, quy trình plan/apply có review và checklist trước khi apply.</li>
+                <li><strong>Tự động hoá serverless:</strong> Lambda chạy theo lịch/sự kiện EventBridge bên trong VPC (xử lý định tuyến NAT và timeout gọi STS), Lambda Layer Python cho pandas/numpy, gửi email qua SES; đánh giá chuyển một phần luồng MWAA (Airflow) sang Lambda, ước tính rẻ hơn ~70% cho tác vụ đó.</li>
+                <li><strong>Observability:</strong> tích hợp Elastic APM Java agent và APM Server triển khai bằng Helm, xử lý lỗi x509, thiếu APM integration (HTTP 404) và trace giữa các cluster; truy lỗi HTTP 500 trên ELK theo payload; xử lý Grafana thiếu dữ liệu (kube-state-metrics trùng sample, node-exporter).</li>
+                <li><strong>Dữ liệu &amp; truy cập:</strong> hỗ trợ migrate MongoDB Atlas trên EKS, đóng LoadBalancer public cổng 27017 về chỉ cho phép trong VPC bằng Security Group, dựng luồng Atlas sang S3 qua EventBridge và Lambda.</li>
+              </ul>
+              <ul class="chips" aria-label="Công nghệ">
+                <li><img class="logo-on-light" src="../assets/icons/amazonwebservices.svg" alt="" width="16" height="16">AWS</li>
+                <li>Amazon EKS</li>
+                <li><img src="../assets/icons/terraform.svg" alt="" width="16" height="16">Terraform</li>
+                <li><img src="../assets/icons/githubactions.svg" alt="" width="16" height="16">GitHub Actions</li>
+                <li>Lambda · EventBridge</li>
+                <li>Velero</li>
+                <li><img src="../assets/icons/elasticsearch.svg" alt="" width="16" height="16">Elastic APM</li>
+                <li><img class="logo-on-light" src="../assets/icons/helm.svg" alt="" width="16" height="16">Helm</li>
+              </ul>
+            </li>
+
+            <!-- TODO: thêm thời gian thực tập khi có -->
+            <li class="role role-compact">
+              <div class="role-head">
+                <h3>Tapita · SSI</h3>
+                <p class="role-period">Trước đó</p>
+              </div>
+              <p class="role-title">Web Developer Intern (Backend / Frontend)</p>
+              <p class="role-summary">Cùng vai trò lập trình viên ở cả hai công ty: viết API backend bằng Java và Node.js, làm giao diện frontend bằng React cho ứng dụng web.</p>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>Java</li>
+                <li>Node.js</li>
+                <li>React</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 03 Dự án tiêu biểu -->
+        <section class="section" id="projects">
+          <div class="section-head">
+            <span class="section-index">03</span>
+            <h2>Dự án tiêu biểu</h2>
+          </div>
+
+          <div class="work-list">
+            <article class="work">
+              <div class="work-head">
+                <span class="work-icon"><img src="../assets/icons/argocd.svg" alt="" width="26" height="26"></span>
+                <div>
+                  <h3>Chuyển đổi sang GitOps với Argo CD</h3>
+                  <p class="work-tag">On-prem · Gtinx ICT</p>
+                </div>
+              </div>
+              <dl class="work-body">
+                <div>
+                  <dt>Mục tiêu</dt>
+                  <dd>Đưa cấu hình đang chạy của mọi môi trường vào quản lý phiên bản.</dd>
+                </div>
+                <div>
+                  <dt>Đã làm</dt>
+                  <dd>Dựng lại 12–14 service mỗi môi trường từ cụm đang chạy thành Kustomize base và overlay, kiểm tra bằng render rồi diff, sau đó nối Argo CD với sync thủ công, không prune.</dd>
+                </div>
+                <div>
+                  <dt>Kết quả</dt>
+                  <dd>Dev, CD và staging chạy từ Git, 0 khác biệt khi chuyển giao; mọi thay đổi là commit được review và rollback được.</dd>
+                </div>
+              </dl>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>Argo CD</li>
+                <li>Kustomize</li>
+                <li>Rancher</li>
+              </ul>
+            </article>
+
+            <article class="work">
+              <div class="work-head">
+                <span class="work-icon"><img src="../assets/icons/gitlab.svg" alt="" width="26" height="26"></span>
+                <div>
+                  <h3>Thiết kế lại GitLab CI: hết deploy chồng chéo</h3>
+                  <p class="work-tag">On-prem · Gtinx ICT</p>
+                </div>
+              </div>
+              <dl class="work-body">
+                <div>
+                  <dt>Mục tiêu</dt>
+                  <dd>Không để các pipeline cùng nhánh deploy đè lên nhau và đưa nhầm image lên môi trường.</dd>
+                </div>
+                <div>
+                  <dt>Đã làm</dt>
+                  <dd>Tìm ra 4 điểm lệch giữa luồng mong muốn và cách GitLab chạy thật (build MR đè image dev, tag dùng lại, khoá không theo thứ tự), rồi thêm auto-cancel, job deploy không bị huỷ giữa chừng, tag image theo commit và resource group <code>oldest_first</code>; kiểm chứng bằng CI Lint và kế hoạch 8 tình huống.</dd>
+                </div>
+                <div>
+                  <dt>Kết quả</dt>
+                  <dd>Trên pipeline thật, 10 lượt chạy cũ bị huỷ đúng thiết kế và deploy chạy tuần tự; mô hình này được áp dụng cho hơn 10 repo, kể cả deploy UAT tự động.</dd>
+                </div>
+              </dl>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>GitLab CI</li>
+                <li>Resource groups</li>
+                <li>Jib</li>
+                <li>CI Lint</li>
+              </ul>
+            </article>
+
+            <article class="work">
+              <div class="work-head">
+                <span class="work-icon"><img src="../assets/icons/incident.svg" alt="" width="26" height="26"></span>
+                <div>
+                  <h3>Xử lý sự cố production</h3>
+                  <p class="work-tag">On-prem · Gtinx ICT</p>
+                </div>
+              </div>
+              <dl class="work-body">
+                <div>
+                  <dt>Mục tiêu</dt>
+                  <dd>Tìm nhanh tầng gây lỗi và chuyển đúng đội xử lý.</dd>
+                </div>
+                <div>
+                  <dt>Đã làm</dt>
+                  <dd>Lần từng sự cố từ DNS, load balancer xuống ứng dụng và database, đếm lỗi theo phút, pod và node từ Nginx, ELK và Kubernetes events.</dd>
+                </div>
+                <div>
+                  <dt>Kết quả</dt>
+                  <dd>Sửa lỗi CoreDNS forward gây lỗi phân giải tên trên toàn cụm; chặn bot kéo hơn 400.000 request mỗi ngày; bàn giao nguyên nhân rõ ràng cho đội mạng, DBA và dev.</dd>
+                </div>
+              </dl>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>Nginx</li>
+                <li>ELK</li>
+                <li>CoreDNS</li>
+                <li>Kubernetes</li>
+              </ul>
+            </article>
+
+            <article class="work">
+              <div class="work-head">
+                <span class="work-icon"><img src="../assets/icons/git-branch.svg" alt="" width="26" height="26"></span>
+                <div>
+                  <h3>Công cụ giữ kỷ luật nhánh phát hành</h3>
+                  <p class="work-tag">On-prem · Gtinx ICT</p>
+                </div>
+              </div>
+              <dl class="work-body">
+                <div>
+                  <dt>Mục tiêu</dt>
+                  <dd>Giữ 4 nhánh phát hành nhất quán khi nhiều lập trình viên merge vào mỗi ngày.</dd>
+                </div>
+                <div>
+                  <dt>Đã làm</dt>
+                  <dd>Viết quy tắc nhánh thành 4 bất biến và xây công cụ Python liệt kê các merge request đồng bộ cần tạo, phát hiện vi phạm, so khớp thay đổi theo SHA, patch-id và tỷ lệ dòng trùng để tránh báo nhầm.</dd>
+                </div>
+                <div>
+                  <dt>Kết quả</dt>
+                  <dd>Cảnh báo sai giảm từ 29 xuống 1–2 lỗi thật mỗi ngày. Khi một merge kéo nhầm 1.098 commit, tôi mô phỏng cách sửa bằng <code>git merge-tree</code> trong worktree tạm và khôi phục mà không cần force-push.</dd>
+                </div>
+              </dl>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>Git</li>
+                <li>Python</li>
+                <li>GitLab API</li>
+              </ul>
+            </article>
+
+            <article class="work">
+              <div class="work-head">
+                <span class="work-icon"><img src="../assets/icons/docker.svg" alt="" width="26" height="26"></span>
+                <div>
+                  <h3>Khôi phục và dọn dẹp hạ tầng build</h3>
+                  <p class="work-tag">On-prem · Gtinx ICT</p>
+                </div>
+              </div>
+              <dl class="work-body">
+                <div>
+                  <dt>Mục tiêu</dt>
+                  <dd>Đưa GitLab và registry Nexus hoạt động lại sau sự cố đầy đĩa, và chặn sự cố lặp lại.</dd>
+                </div>
+                <div>
+                  <dt>Đã làm</dt>
+                  <dd>Tìm ra nguyên nhân là log container Docker 181 GB, truncate an toàn, backup Nexus trước khi khởi động lại; mô phỏng chính sách dọn image trên 1.660 tag thật đối chiếu với image đang chạy; thêm cron có khoá để dọn tiến trình CI mồ côi trên runner.</dd>
+                </div>
+                <div>
+                  <dt>Kết quả</dt>
+                  <dd>Giải phóng khoảng 200 GB trên máy GitLab/Nexus, thêm 24 GB nhờ compact blob và ~60 GB trên runner; bản mô phỏng chỉ ra những image đang chạy mà chính sách cũ sẽ xoá, làm cơ sở cho quy tắc lưu giữ an toàn hơn.</dd>
+                </div>
+              </dl>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>GitLab</li>
+                <li>Nexus</li>
+                <li>Docker</li>
+                <li>GitLab Runner</li>
+              </ul>
+            </article>
+
+            <article class="work">
+              <div class="work-head">
+                <span class="work-icon"><img src="../assets/icons/kubernetes.svg" alt="" width="26" height="26"></span>
+                <div>
+                  <h3>Lộ trình nâng cấp EKS 1.29 → 1.34</h3>
+                  <p class="work-tag">AWS · Samsung SRV</p>
+                </div>
+              </div>
+              <dl class="work-body">
+                <div>
+                  <dt>Mục tiêu</dt>
+                  <dd>Đưa EKS lên phiên bản còn được hỗ trợ mà không làm hỏng workload và volume đang chạy.</dd>
+                </div>
+                <div>
+                  <dt>Đã làm</dt>
+                  <dd>Kiểm tra từng bước nâng cấp: API bị gỡ, phiên bản add-on (kube-proxy, EBS CSI, AWS Load Balancer Controller) và tương thích node group; backup bằng Velero và thử restore trước.</dd>
+                </div>
+                <div>
+                  <dt>Kết quả</dt>
+                  <dd>Kế hoạch nâng cấp từng phiên bản, mỗi bước đều có backup, kiểm tra sau nâng cấp và đường rollback.</dd>
+                </div>
+              </dl>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>Amazon EKS</li>
+                <li>Velero</li>
+                <li>EBS CSI</li>
+                <li>Helm</li>
+              </ul>
+            </article>
+
+            <article class="work">
+              <div class="work-head">
+                <span class="work-icon"><img class="logo-on-light" src="../assets/icons/amazonwebservices.svg" alt="" width="26" height="26"></span>
+                <div>
+                  <h3>Tác vụ định kỳ: MWAA → Lambda</h3>
+                  <p class="work-tag">AWS · Samsung SRV</p>
+                </div>
+              </div>
+              <dl class="work-body">
+                <div>
+                  <dt>Mục tiêu</dt>
+                  <dd>Giảm chi phí các tác vụ dữ liệu định kỳ nhỏ đang chạy trên Airflow managed (MWAA).</dd>
+                </div>
+                <div>
+                  <dt>Đã làm</dt>
+                  <dd>Thiết kế phương án chuyển một phần tác vụ sang Lambda chạy theo lịch EventBridge trong VPC, kèm Lambda Layer Python (pandas/numpy), IAM tối thiểu, đường ra NAT và thông báo qua SES.</dd>
+                </div>
+                <div>
+                  <dt>Kết quả</dt>
+                  <dd>Ước tính giảm ~70% chi phí chạy cho các tác vụ đã phân tích, vẫn giữ nguyên lịch chạy và cảnh báo.</dd>
+                </div>
+              </dl>
+              <ul class="chips" aria-label="Công nghệ">
+                <li>Lambda</li>
+                <li>EventBridge</li>
+                <li>Python</li>
+                <li>SES</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- 04 Kỹ năng -->
+        <section class="section" id="skills">
+          <div class="section-head">
+            <span class="section-index">04</span>
+            <h2>Kỹ năng</h2>
+          </div>
+
+          <div class="skill-grid">
+            <div class="skill-group">
+              <h3>Orchestration</h3>
+              <p class="skill-where">Dùng hằng ngày on-prem · 2 năm trên EKS</p>
+              <ul class="chips">
+                <li><img src="../assets/icons/kubernetes.svg" alt="" width="16" height="16">Kubernetes</li>
+                <li><img src="../assets/icons/rancher.svg" alt="" width="16" height="16">Rancher</li>
+                <li>Amazon EKS</li>
+                <li><img class="logo-on-light" src="../assets/icons/helm.svg" alt="" width="16" height="16">Helm</li>
+                <li><img src="../assets/icons/docker.svg" alt="" width="16" height="16">Docker</li>
+                <li>Velero</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Delivery &amp; GitOps</h3>
+              <p class="skill-where">Hiện dùng GitLab CI · trước đây GitHub Actions</p>
+              <ul class="chips">
+                <li><img src="../assets/icons/gitlab.svg" alt="" width="16" height="16">GitLab CI</li>
+                <li><img src="../assets/icons/githubactions.svg" alt="" width="16" height="16">GitHub Actions</li>
+                <li><img src="../assets/icons/argocd.svg" alt="" width="16" height="16">Argo CD</li>
+                <li>Kustomize</li>
+                <li>Nexus</li>
+                <li>Maven / Jib</li>
+                <li>SonarQube</li>
+                <li>ECR</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Cloud &amp; IaC</h3>
+              <p class="skill-where">2 năm tại Samsung SRV</p>
+              <ul class="chips">
+                <li><img class="logo-on-light" src="../assets/icons/amazonwebservices.svg" alt="" width="16" height="16">AWS</li>
+                <li>VPC · EC2 · IAM · S3</li>
+                <li><img src="../assets/icons/terraform.svg" alt="" width="16" height="16">Terraform</li>
+                <li>Remote state &amp; locking</li>
+                <li>Lambda · EventBridge</li>
+                <li>ALB · Route 53 · ACM</li>
+                <li>RDS · KMS · SES</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Vận hành</h3>
+              <p class="skill-where">Xử lý sự cố &amp; điều tra lỗi</p>
+              <ul class="chips">
+                <li><img src="../assets/icons/elasticsearch.svg" alt="" width="16" height="16">ELK Stack</li>
+                <li><img src="../assets/icons/grafana.svg" alt="" width="16" height="16">Grafana</li>
+                <li><img src="../assets/icons/nginx.svg" alt="" width="16" height="16">Nginx</li>
+                <li>Linux / Ubuntu</li>
+                <li>Bash · Python</li>
+                <li>Prometheus</li>
+                <li>Elastic APM</li>
+                <li>DNS · Firewall</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 Học vấn -->
+        <section class="section" id="education">
+          <div class="section-head">
+            <span class="section-index">05</span>
+            <h2>Học vấn</h2>
+          </div>
+          <div class="edu">
+            <div>
+              <h3>Đại học Bách khoa Hà Nội (HUST)</h3>
+              <p>Công nghệ Thông tin · Chương trình Global ICT</p>
+            </div>
+            <span class="edu-year">2024</span>
+          </div>
+        </section>
+
+        <!-- 06 Liên hệ -->
+        <section class="section" id="contact">
+          <div class="cta">
+            <span class="section-index">06 · Liên hệ</span>
+            <h2>Đang tuyển DevOps hoặc Platform Engineer? Hãy trao đổi với tôi.</h2>
+            <p>Email hoặc LinkedIn là cách nhanh nhất để liên hệ.</p>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="mailto:htlxh1@gmail.com">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                Gửi email
+              </a>
+              <a class="btn btn-ghost" href="https://www.linkedin.com/in/thlmm" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <button class="btn btn-ghost" type="button" data-print>Lưu CV dạng PDF</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>&copy; <span data-year></span> Hoàng Thanh Lâm · HTML, CSS &amp; JS thuần</span>
+        <a href="#summary">Lên đầu trang ↑</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Ảnh lớn, mở khi bấm vào avatar -->
+  <dialog class="photo-dialog" id="photo-dialog" aria-label="Ảnh của Hoàng Thanh Lâm">
+    <img src="../assets/avatar-large.jpg" alt="Ảnh chân dung Hoàng Thanh Lâm" width="1000" height="971" decoding="async">
+    <button class="photo-close" type="button" data-photo-close aria-label="Đóng ảnh">&times;</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

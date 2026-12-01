@@ -1,0 +1,10 @@
+<svg width="720" height="720" viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="720" rx="36" fill="#111A18"/>
+  <rect x="28" y="28" width="664" height="664" rx="28" fill="#16231F" stroke="#314840" stroke-width="2"/>
+  <circle cx="360" cy="258" r="104" fill="#6EE7D8"/>
+  <path d="M180 612C195 485 265 418 360 418C455 418 525 485 540 612H180Z" fill="#F6B44B"/>
+  <path d="M225 606C239 517 291 470 360 470C429 470 481 517 495 606H225Z" fill="#20322D"/>
+  <path d="M224 148L180 192M540 192L496 148M360 92V154M156 360H94M626 360H564" stroke="#6EE7D8" stroke-width="16" stroke-linecap="round"/>
+  <rect x="214" y="626" width="292" height="42" rx="8" fill="#0B0F0E"/>
+  <text x="360" y="654" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="18" font-weight="800" fill="#A6B7B0">ADD YOUR PHOTO</text>
+</svg>
