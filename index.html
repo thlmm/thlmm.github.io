@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hoang Thanh Lam | DevOps Engineer</title>
-  <meta name="description" content="Hoang Thanh Lam - DevOps Engineer with 2+ years across AWS (Terraform, EKS at Samsung SRV) and on-premises Kubernetes (GitLab CI, Argo CD GitOps at Gtinx ICT).">
+  <meta name="description" content="Hoang Thanh Lam - DevOps Engineer with 2+ years across AWS (Terraform, EKS at Samsung R&amp;D Center Vietnam) and on-premises Kubernetes (GitLab CI, Argo CD GitOps at Gtinx ICT).">
   <meta name="author" content="Hoang Thanh Lam">
   <meta name="theme-color" content="#f6f5f1">
 
@@ -161,9 +161,9 @@
         <!-- 01 Summary -->
         <section class="section" id="summary" aria-label="Summary">
           <p class="kicker">DevOps Engineer · AWS &amp; on-prem Kubernetes</p>
-          <p class="statement">I make releases <mark>predictable</mark> on AWS and on-premises Kubernetes.</p>
+          <p class="statement">I started out building web apps. Today, I run <mark>the platform behind them</mark>.</p>
           <p class="lead">
-            2+ years in DevOps: two years building AWS infrastructure with Terraform and EKS at <strong>Samsung SRV</strong>, now running GitOps delivery on on-premises Kubernetes at <strong>Gtinx ICT</strong>.
+            2+ years in DevOps: two years building AWS infrastructure with Terraform and EKS at <strong>Samsung R&amp;D Center Vietnam</strong>, now running GitOps delivery on on-premises Kubernetes at <strong>Gtinx ICT</strong>.
           </p>
 
           <figure class="terminal" aria-label="Profile summary written as a kubectl command">
@@ -222,7 +222,7 @@
                 <li><strong>CI/CD:</strong> redesigned GitLab CI (auto-cancel, serialized deploys, commit-tagged images) to stop overlapping deploys; standardized pipelines for 10+ repos without changing existing release rules.</li>
                 <li><strong>Release flow:</strong> built a Python checker for the rules between 4 release branches, cutting false alerts from 29 to 1–2 real issues a day; recovered a 1,098-commit wrong merge by simulation, with no force-push.</li>
                 <li><strong>Incidents:</strong> traced multi-layer production issues (DNS, load balancer, database, OOM) from logs and metrics to the right owner; spotted and blocked a bot pulling 400k+ requests (~21 GB) a day.</li>
-                <li><strong>Platform &amp; security:</strong> brought GitLab and Nexus back after a full disk (~200 GB freed); isolated a partner tenant on a shared cluster (admission policy, taints, quotas); grouped 117 critical CVEs in 18 images into 9 root causes.</li>
+                <li><strong>Platform &amp; security:</strong> brought GitLab and Nexus back after a full disk (~200 GB freed); isolated a partner tenant on a shared cluster (admission policy, node taints); grouped 117 critical CVEs in 18 images into 9 root causes.</li>
                 <li><strong>AI-assisted ops:</strong> run day-to-day work with Claude Code agents behind strict guardrails (read-only production, changes only through Git).</li>
               </ul>
               <ul class="chips" aria-label="Technologies">
@@ -239,7 +239,7 @@
 
             <li class="role">
               <div class="role-head">
-                <h3>Samsung SRV</h3>
+                <h3>Samsung R&amp;D Center Vietnam (SRV)</h3>
                 <p class="role-period">06/2024 — 06/2026 · 2 yrs</p>
               </div>
               <p class="role-title">DevOps Engineer</p>
@@ -265,18 +265,25 @@
               </ul>
             </li>
 
-            <!-- TODO: add the internship period when known -->
             <li class="role role-compact">
               <div class="role-head">
                 <h3>Tapita · SSI</h3>
-                <p class="role-period">Earlier</p>
+                <p class="role-period">06/2023 — 06/2024 · 1 yr</p>
               </div>
-              <p class="role-title">Web Developer Intern (Backend / Frontend)</p>
-              <p class="role-summary">Same developer role at both companies: built backend APIs in Java and Node.js and frontend screens in React for web applications.</p>
+              <p class="role-title">Web Developer Intern (Frontend / Backend)</p>
+              <p class="role-summary">Worked mainly on the frontend with React, plus some backend work in Java and Node.js.</p>
+              <ul class="role-points">
+                <li><strong>Shopify app:</strong> helped develop an app for Shopify, the e-commerce platform, that lets merchants build their own online store pages and optimize them for search engines (SEO).</li>
+                <li><strong>Frontend:</strong> developed landing pages and user-facing interfaces with React.</li>
+                <li><strong>Backend:</strong> contributed CRUD APIs to a Java Spring Boot project built on a three-layer architecture, separating request handling (controller), business logic (service) and data access (repository).</li>
+              </ul>
               <ul class="chips" aria-label="Technologies">
-                <li>Java</li>
-                <li>Node.js</li>
                 <li>React</li>
+                <li>Shopify</li>
+                <li>SEO</li>
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>Node.js</li>
               </ul>
             </li>
           </ol>
@@ -427,7 +434,7 @@
                 </div>
                 <div>
                   <dt>Outcome</dt>
-                  <dd>About 200 GB freed on the GitLab/Nexus host, 24 GB more from blob compaction and ~60 GB on the runner; the simulation showed which running images the old policy would delete and led to a safer retention rule.</dd>
+                  <dd>About 200 GB freed on the GitLab/Nexus host, 24 GB more from blob compaction and ~60 GB on the runner; the simulation showed which running images the old policy would delete and backed a proposal for a safer retention rule.</dd>
                 </div>
               </dl>
               <ul class="chips" aria-label="Technologies">
